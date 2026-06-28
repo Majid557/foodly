@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0a0a;
+  --bg-raised: #151313;
+  --paper: #f4ede1;
+  --line: rgba(244, 237, 225, 0.12);
+  --line-strong: rgba(244, 237, 225, 0.28);
+  --chili: #ff4520;
+  --chili-dim: #c8341a;
+  --turmeric: #ffb627;
+  --leaf: #8fd14f;
+
+  --font-display: "Arial Black", "Helvetica Neue", Impact, sans-serif;
+  --font-body: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Consolas, monospace;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-paper: var(--paper);
+  --color-chili: var(--chili);
+  --color-chili-dim: var(--chili-dim);
+  --color-turmeric: var(--turmeric);
+  --color-leaf: var(--leaf);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--paper);
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* Hazard-stripe rule — replaces the old soft dashed divider with something louder */
+.hazard-rule {
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--chili) 0,
+    var(--chili) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  opacity: 0.9;
+}
+
+.hairline {
+  height: 1px;
+  background: var(--line);
+}
+
+/* Marquee ticker used in the hero */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-tilt {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+.card-tilt:hover {
+  transform: translateY(-6px) rotate(-0.4deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+::selection {
+  background: var(--chili);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 3px solid var(--chili);
+  outline-offset: 2px;
+}
+
+/* Scrollbar — small detail that sells "designed", not default */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--chili-dim);
+  border-radius: 0;
+}
