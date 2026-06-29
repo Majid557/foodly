@@ -63,7 +63,7 @@ export default function CheckoutPage() {
             value={form.name}
             onChange={handleChange}
             className="font-mono mt-2 w-full border-2 border-paper/15 bg-bg-raised px-4 py-3 text-paper outline-none focus:border-chili"
-            placeholder="Ayesha Khan"
+            placeholder="Majid Awan"
           />
         </div>
         <div>
